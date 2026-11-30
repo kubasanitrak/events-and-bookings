@@ -18,6 +18,12 @@
 @import '5-components/_00-css3-transforms.scss';
 /* Events and Bookings — listings, detail, forms, checkout */
 
+#eab-events,
+#pro-deti,
+#pro-dospele {
+	scroll-margin-top: calc(var(--logo-H, 50px) + var(--gap, 1rem));
+}
+
 .eab-listing {
 	padding-inline: var(--wrapper-padding-inline);
 	padding-block: calc(var(--pad-T) * 2.666666);

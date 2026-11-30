@@ -355,6 +355,44 @@ class EAB_Query {
     }
 
     /**
+     * Fragment id the browser should scroll to after a filter reload.
+     *
+     * @param string $context events|kids|adults
+     * @return string
+     */
+    public static function listing_anchor($context = 'events') {
+        switch ($context) {
+            case 'kids':
+                return 'pro-deti';
+            case 'adults':
+                return 'pro-dospele';
+            default:
+                return 'eab-events';
+        }
+    }
+
+    /**
+     * Listing URL that scrolls to the filtered block after load.
+     *
+     * @param string $url
+     * @param string $anchor
+     * @return string
+     */
+    public static function with_listing_anchor($url, $anchor) {
+        $url    = (string) $url;
+        $hash   = strpos($url, '#');
+        $anchor = ltrim((string) $anchor, '#');
+        if ($hash !== false) {
+            $url = substr($url, 0, $hash);
+        }
+        if ($anchor === '') {
+            return $url;
+        }
+
+        return $url . '#' . $anchor;
+    }
+
+    /**
      * @return string[]
      */
     public static function get_all_filter_params() {

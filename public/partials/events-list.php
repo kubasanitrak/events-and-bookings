@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
 
 $filter_action = $filter_action ?: get_permalink();
 ?>
-<div class="eab-listing eab-listing--grid eab-listing--events">
+<div class="eab-listing eab-listing--grid eab-listing--events" id="<?php echo esc_attr(EAB_Query::listing_anchor('events')); ?>">
     <?php if (!empty($title)) : ?>
         <header class="eab-listing__header">
             <h5 class="section-headline caps eab-listing__title"><?php echo esc_html($title); ?></h5>
@@ -42,9 +42,10 @@ $filter_action = $filter_action ?: get_permalink();
         </div>
         <?php
         $pagination = paginate_links(array(
-            'total'   => $query->max_num_pages,
-            'current' => max(1, (int) get_query_var('paged')),
-            'type'    => 'list',
+            'total'        => $query->max_num_pages,
+            'current'      => max(1, (int) get_query_var('paged')),
+            'type'         => 'list',
+            'add_fragment' => '#' . EAB_Query::listing_anchor('events'),
         ));
         if ($pagination) {
             echo '<nav class="eab-pagination">' . wp_kses_post($pagination) . '</nav>';
